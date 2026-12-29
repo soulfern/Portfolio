@@ -17,6 +17,39 @@
   const sw = $('#sw');
   const themeMeta = $('#tc');
 
+  /* ---------- mobile nav menu ---------- */
+  const nav = $('#nav');
+  const hb = $('#hb');
+  if (nav && hb) {
+    const menuIsOpen = () => nav.classList.contains('open');
+    function setMenu(open, returnFocus = false) {
+      nav.classList.toggle('open', open);
+      hb.setAttribute('aria-expanded', String(open));
+      hb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (!open && returnFocus) hb.focus();
+    }
+    hb.addEventListener('click', () => setMenu(!menuIsOpen()));
+    $$('nav ul a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('pointerdown', (event) => {
+      if (menuIsOpen() && !nav.contains(event.target)) setMenu(false);
+    });
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuIsOpen()) setMenu(false, true);
+    });
+    window.addEventListener('scroll', () => {
+      if (menuIsOpen()) setMenu(false);
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 860) setMenu(false);
+    });
+    const desktopQuery = window.matchMedia('(min-width: 861px)');
+    const onDesktopChange = (event) => {
+      if (event.matches) setMenu(false);
+    };
+    if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', onDesktopChange);
+    else if (desktopQuery.addListener) desktopQuery.addListener(onDesktopChange);
+  }
+
   function applyTheme(theme, persist) {
     root.dataset.theme = theme;
     root.style.colorScheme = theme;
@@ -164,6 +197,32 @@
       if (!wheelLocked) scrollToTarget(max);
     }
   });
+
+  /* ---------- nav scroll spy ---------- */
+  const navLinks = $$('nav ul a');
+  const spyBySection = new Map(navLinks.map((link) => [link.getAttribute('href').slice(1), link]));
+  const spySections = $$('main section[id]');
+  const inView = new Set();
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) inView.add(entry.target.id);
+        else inView.delete(entry.target.id);
+      });
+      let active = null;
+      spySections.forEach((section) => {
+        const link = spyBySection.get(section.id);
+        if (inView.has(section.id) && link) active = link;
+      });
+      navLinks.forEach((link) => {
+        const on = link === active;
+        link.classList.toggle('on', on);
+        if (on) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    spySections.forEach((section) => spy.observe(section));
+  }
 
   /* ---------- hero scroll cue: fades out on click or once hero is left, returns at top ---------- */
   const cue = $('.scroll-cue');
