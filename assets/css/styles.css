@@ -375,6 +375,54 @@ h2 {
 }
 .card a.g:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+/* ---------- certificates ---------- */
+#certificates {
+  display: flex; flex-direction: column;
+  padding: 86px 0 0;
+}
+#certificates > .wrap {
+  flex: 1;
+  display: flex; flex-direction: column; justify-content: center;
+  padding-bottom: 28px;
+}
+.cert {
+  width: 100%;
+  max-width: 740px;
+  margin: 0 auto;
+}
+.cert-frame {
+  padding: 12px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, var(--sa), var(--sb));
+  border: 1px solid var(--bd);
+  box-shadow: inset 0 1px 0 var(--hi), 0 14px 30px -20px var(--sd);
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease;
+}
+.cert-frame img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px var(--bd);
+  background: #fff;
+}
+.cert figcaption {
+  margin: 14px auto 0;
+  max-width: 60ch;
+  font: 400 13.5px/1.6 var(--f);
+  letter-spacing: -.005em;
+  color: var(--tx);
+  text-align: center;
+  text-wrap: balance;
+}
+@media (hover: hover) and (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  .cert-frame:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 var(--hi), 0 20px 38px -20px var(--sd);
+  }
+}
+
 /* ---------- footer ---------- */
 footer {
   flex: none;
@@ -445,8 +493,8 @@ footer p { margin: 0; }
   .scroll-cue { bottom: 14px; }
 
   h2 { margin-bottom: 16px; font-size: 1.4rem; }
-  #projects { padding: 78px 0 0; }
-  #projects > .wrap { padding-bottom: 16px; }
+  #projects, #certificates { padding: 78px 0 0; }
+  #projects > .wrap, #certificates > .wrap { padding-bottom: 16px; }
   .grid { grid-template-columns: 1fr; gap: 12px; }
   .card { padding: 16px 18px 14px; }
   .card .tags { gap: 5px; }
@@ -454,6 +502,10 @@ footer p { margin: 0; }
   .card h3 { margin: 9px 0 5px; font-size: 13px; line-height: 1.35; }
   .card p { max-width: none; font-size: 11.5px; line-height: 1.62; }
   .card a.g { padding-top: 10px; font-size: 11px; }
+
+  .cert-frame { padding: 10px; border-radius: 16px; }
+  .cert-frame img { border-radius: 8px; }
+  .cert figcaption { margin-top: 11px; max-width: 36ch; font-size: 12px; line-height: 1.55; }
 
   footer { padding: 12px 16px 14px; font-size: 10.5px; }
 }
@@ -478,5 +530,9 @@ footer p { margin: 0; }
   .page { min-height: 0; }
   #projects { padding: 24px 0; display: block; }
   #projects > .wrap { display: block; padding-bottom: 0; }
+  #certificates { padding: 24px 0; display: block; }
+  #certificates > .wrap { display: block; padding-bottom: 0; }
+  .cert { max-width: 100%; }
+  .cert-frame { break-inside: avoid; }
   .js [data-r] { opacity: 1 !important; transform: none !important; }
 }
