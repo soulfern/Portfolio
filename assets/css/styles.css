@@ -322,7 +322,7 @@ nav ul a:hover, nav ul a.on { color: var(--ac); }
   line-height: 1.75;
   color: #dfe5ee;
   text-align: center;
-  transition: color .6s cubic-bezier(.4, 0, .2, 1);
+  transition: opacity .75s cubic-bezier(.22, 1, .36, 1) var(--d, 0ms), transform .75s cubic-bezier(.22, 1, .36, 1) var(--d, 0ms), color .6s cubic-bezier(.4, 0, .2, 1);
 }
 /* description is brighter than the muted role in both themes; same .6s calm crossfade */
 [data-theme="light"] .hero p.s { color: #1c232d; }
