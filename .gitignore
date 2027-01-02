@@ -1,1 +1,9 @@
 .opencode/
+.venv*/
+node_modules/
+dist/
+installer/
+target/
+.env
+.env.*
+!.env.example
